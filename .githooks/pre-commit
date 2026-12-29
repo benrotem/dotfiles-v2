@@ -1,0 +1,9 @@
+#!/bin/sh
+
+ref=$(git symbolic-ref --quiet HEAD)
+
+if [ "$ref" = "refs/heads/main" ]; then
+  echo "Refusing to commit to main."
+  echo "Create a branch and merge it in."
+  exit 1
+fi
