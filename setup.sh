@@ -36,12 +36,20 @@ setup_taskwarrior() {
   ln --symbolic --force "$DOTFILES_DIR"/taskwarrior/taskrc "$CONFIG_DIR"/task
 }
 
+setup_alacritty() {
+  sudo pacman --sync --needed alacritty ttf-jetbrains-mono
+
+  mkdir --parents "$CONFIG_DIR"/alacritty
+  ln --symbolic --force "$DOTFILES_DIR"/alacritty/alacritty.toml "$CONFIG_DIR"/alacritty
+}
+
 main() {
   setup_bash
   setup_xdg
   setup_git
   setup_neovim
   setup_taskwarrior
+  setup_alacritty
 
   echo "Dotfiles setup complete! Please reboot."
 }
