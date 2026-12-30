@@ -29,11 +29,19 @@ setup_neovim() {
   ln --symbolic --force "$DOTFILES_DIR"/neovim/init.lua "$CONFIG_DIR"/nvim
 }
 
+setup_taskwarrior() {
+  sudo pacman --sync --needed task
+
+  mkdir --parents "$CONFIG_DIR"/task
+  ln --symbolic --force "$DOTFILES_DIR"/taskwarrior/taskrc "$CONFIG_DIR"/task
+}
+
 main() {
   setup_bash
   setup_xdg
   setup_git
   setup_neovim
+  setup_taskwarrior
 
   echo "Dotfiles setup complete! Please reboot."
 }
