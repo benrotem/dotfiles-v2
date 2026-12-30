@@ -12,8 +12,14 @@ setup_bash() {
   ln --symbolic --force "$DOTFILES_DIR"/bashrc "$HOME"/.bashrc
 }
 
+setup_xdg() {
+  mkdir --parents "$CONFIG_DIR"
+  ln --symbolic --force "$DOTFILES_DIR"/xdg/user-dirs.{conf,dirs} "$CONFIG_DIR"
+}
+
 main() {
   setup_bash
+  setup_xdg
 
   echo "Dotfiles setup complete! Please reboot."
 }
