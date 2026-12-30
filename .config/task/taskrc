@@ -1,0 +1,65 @@
+# This file is located at ~/.config/task/taskrc, so update location config accordingly:
+data.location=~/.local/share/task
+hooks.location=~/.config/task/hooks
+
+# Color theme (uncomment one to use)
+#include light-16.theme
+#include light-256.theme
+#include bubblegum-256.theme
+#include dark-16.theme
+#include dark-256.theme
+#include dark-red-256.theme
+#include dark-green-256.theme
+#include dark-blue-256.theme
+#include dark-violets-256.theme
+#include dark-yellow-green.theme
+#include dark-gray-256.theme
+#include dark-gray-blue-256.theme
+#include solarized-dark-256.theme
+#include solarized-light-256.theme
+#include no-color.theme
+
+# Define an 'Inbox' list, the singular funnel to capture all 'stuff'.
+report.inbox.columns=id,entry.age,description
+report.inbox.labels=ID,Age,Description
+report.inbox.filter=status:pending +in
+report.inbox.sort=entry+
+
+# Define a 'Someday' list for ideas we may want to address in the future.
+report.someday.columns=id,project,description
+report.someday.labels=ID,Project,Description
+report.someday.filter=status:pending +someday
+report.someday.sort=project+,entry+
+
+# Define a 'Waiting-for' list for tasks delegated to someone else.
+uda.who.type=string
+uda.who.label=Who
+report.awaiting.columns=id,entry.age,project,who,description
+report.awaiting.labels=ID,Age,Project,Who,Description
+report.awaiting.filter=status:pending +awaiting
+report.awaiting.sort=entry+
+
+# Define time estimate and effort attributes.
+# You can filter reports by these limiting criteria, alongside context tags.
+uda.estimate.type=duration
+uda.estimate.label=🕰️
+uda.effort.type=string
+uda.effort.label=🧠
+uda.effort.values=deep
+
+# Set 'ready' report as the default, for actionable tasks. Hide our custom lists.
+default.command=ready
+report.ready.description=Actionable tasks
+report.ready.filter=+READY -in -someday -awaiting
+
+# Omit columns irrelevant to the 'ready' report, keeping most of the defaults,
+# plus our custom attributes.
+report.ready.columns=id,start.age,entry.age,project,recur.indicator,scheduled.countdown,due.countdown,until.remaining,tags,estimate,effort,description
+report.ready.labels=ID,Active,Age,Project,R,S,Due,Until,Tags,🕰️,🧠,Description
+
+# Sort by due date first, then project, then age.
+# We do not sort by taskwarrior's urgency calculation,
+# allow the user to intuitively decide which tasks are most urgent.
+report.ready.sort=due+,project+,entry+
+
+news.version=3.4.2
