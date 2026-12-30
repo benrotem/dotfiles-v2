@@ -17,9 +17,15 @@ setup_xdg() {
   ln --symbolic --force "$DOTFILES_DIR"/xdg/user-dirs.{conf,dirs} "$CONFIG_DIR"
 }
 
+setup_git() {
+  mkdir --parents "$CONFIG_DIR"/git
+  ln --symbolic --force "$DOTFILES_DIR"/git/{config,config-uni,ignore} "$CONFIG_DIR"/git
+}
+
 main() {
   setup_bash
   setup_xdg
+  setup_git
 
   echo "Dotfiles setup complete! Please reboot."
 }
