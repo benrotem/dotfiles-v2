@@ -70,7 +70,8 @@ setup_awesomewm() {
 
   # Install configuration dependencies.
   sudo pacman --sync --needed vicious picom xorg-setxkbmap alsa-utils brightnessctl
-  setup_yay && yay --sync --needed terminus-font-ttf
+  setup_yay
+  yay --sync --needed terminus-font-ttf
 
   mkdir --parents "$CONFIG_DIR"/awesome
   ln --symbolic --force "$DOTFILES_DIR"/awesomewm/{rc,theme}.lua "$CONFIG_DIR"/awesome
