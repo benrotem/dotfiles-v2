@@ -43,6 +43,13 @@ setup_alacritty() {
   ln --symbolic --force "$DOTFILES_DIR"/alacritty/alacritty.toml "$CONFIG_DIR"/alacritty
 }
 
+setup_qutebrowser() {
+  sudo pacman --sync --needed qutebrowser
+
+  mkdir --parents "$CONFIG_DIR"/qutebrowser
+  ln --symbolic --force "$DOTFILES_DIR"/qutebrowser/config.py "$CONFIG_DIR"/qutebrowser
+}
+
 main() {
   setup_bash
   setup_xdg
@@ -50,6 +57,7 @@ main() {
   setup_neovim
   setup_taskwarrior
   setup_alacritty
+  setup_qutebrowser
 
   echo "Dotfiles setup complete! Please reboot."
 }
