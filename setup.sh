@@ -8,6 +8,18 @@ set -o errexit
 DOTFILES_DIR="$(dirname "$(realpath "$0")")"
 CONFIG_DIR="$HOME/.config"
 
+# Builds yay from source in a temporary directory, to install AUR packages.
+setup_yay() {
+  sudo pacman --sync --needed base-devel git
+
+  local build
+  build="$(mktemp --directory)"
+
+  git clone https://aur.archlinux.org/yay.git "$build"
+  (cd "$build" && makepkg --syncdeps --install)
+  rm --recursive --force "$build"
+}
+
 setup_bash() {
   ln --symbolic --force "$DOTFILES_DIR"/bashrc "$HOME"/.bashrc
 }
@@ -51,6 +63,7 @@ setup_qutebrowser() {
 }
 
 main() {
+  setup_yay
   setup_bash
   setup_xdg
   setup_git
