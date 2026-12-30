@@ -1,0 +1,13 @@
+[user]
+	name = Ben Rotem
+	email = brotem321@gmail.com
+
+[includeIf "hasconfig:remote.*.url:git@github.sydney.edu.au:*/**"]
+  path = ~/.config/git/config-uni
+
+[status]
+	short = true
+[alias]
+	loog = log --all --graph --oneline -10
+[core]
+	editor = nvim
