@@ -22,10 +22,18 @@ setup_git() {
   ln --symbolic --force "$DOTFILES_DIR"/git/{config,config-uni,ignore} "$CONFIG_DIR"/git
 }
 
+setup_neovim() {
+  sudo pacman --sync --needed neovim
+
+  mkdir --parents "$CONFIG_DIR"/nvim
+  ln --symbolic --force "$DOTFILES_DIR"/neovim/init.lua "$CONFIG_DIR"/nvim
+}
+
 main() {
   setup_bash
   setup_xdg
   setup_git
+  setup_neovim
 
   echo "Dotfiles setup complete! Please reboot."
 }
