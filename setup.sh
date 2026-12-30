@@ -49,7 +49,10 @@ setup_taskwarrior() {
 }
 
 setup_alacritty() {
-  sudo pacman --sync --needed alacritty ttf-jetbrains-mono
+  sudo pacman --sync --needed alacritty
+
+  # Install configuration dependency.
+  sudo pacman --sync --needed ttf-jetbrains-mono
 
   mkdir --parents "$CONFIG_DIR"/alacritty
   ln --symbolic --force "$DOTFILES_DIR"/alacritty/alacritty.toml "$CONFIG_DIR"/alacritty
@@ -62,8 +65,18 @@ setup_qutebrowser() {
   ln --symbolic --force "$DOTFILES_DIR"/qutebrowser/config.py "$CONFIG_DIR"/qutebrowser
 }
 
+setup_awesomewm() {
+  sudo pacman --sync --needed xorg-server awesome
+
+  # Install configuration dependencies.
+  sudo pacman --sync --needed vicious picom xorg-setxkbmap alsa-utils brightnessctl
+  setup_yay && yay --sync --needed terminus-font-ttf
+
+  mkdir --parents "$CONFIG_DIR"/awesome
+  ln --symbolic --force "$DOTFILES_DIR"/awesomewm/{rc,theme}.lua "$CONFIG_DIR"/awesome
+}
+
 main() {
-  setup_yay
   setup_bash
   setup_xdg
   setup_git
@@ -71,6 +84,7 @@ main() {
   setup_taskwarrior
   setup_alacritty
   setup_qutebrowser
+  setup_awesomewm
 
   echo "Dotfiles setup complete! Please reboot."
 }
