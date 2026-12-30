@@ -76,6 +76,16 @@ setup_awesomewm() {
   ln --symbolic --force "$DOTFILES_DIR"/awesomewm/{rc,theme}.lua "$CONFIG_DIR"/awesome
 }
 
+setup_ly() {
+  sudo pacman --sync --needed xorg-xauth ly
+
+  sudo ln --symbolic --force "$DOTFILES_DIR"/ly/config.ini /etc/ly/config.ini
+
+  # Swap the tty1 login prompt to Ly, as directed by the ArchWiki. Applies upon reboot.
+  sudo systemctl enable ly@tty1.service
+  sudo systemctl disable getty@tty1.service
+}
+
 main() {
   setup_bash
   setup_xdg
@@ -85,6 +95,7 @@ main() {
   setup_alacritty
   setup_qutebrowser
   setup_awesomewm
+  setup_ly
 
   echo "Dotfiles setup complete! Please reboot."
 }
