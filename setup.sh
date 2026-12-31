@@ -21,31 +21,31 @@ setup_yay() {
 }
 
 setup_bash() {
-  ln --symbolic --force "$DOTFILES_DIR"/bashrc "$HOME"/.bashrc
+  ln --symbolic --interactive "$DOTFILES_DIR"/bashrc "$HOME"/.bashrc
 }
 
 setup_xdg() {
   mkdir --parents "$CONFIG_DIR"
-  ln --symbolic --force "$DOTFILES_DIR"/xdg/user-dirs.{conf,dirs} "$CONFIG_DIR"
+  ln --symbolic --interactive "$DOTFILES_DIR"/xdg/user-dirs.{conf,dirs} "$CONFIG_DIR"
 }
 
 setup_git() {
   mkdir --parents "$CONFIG_DIR"/git
-  ln --symbolic --force "$DOTFILES_DIR"/git/{config,config-uni,ignore} "$CONFIG_DIR"/git
+  ln --symbolic --interactive "$DOTFILES_DIR"/git/{config,config-uni,ignore} "$CONFIG_DIR"/git
 }
 
 setup_neovim() {
   sudo pacman --sync --needed neovim
 
   mkdir --parents "$CONFIG_DIR"/nvim
-  ln --symbolic --force "$DOTFILES_DIR"/neovim/init.lua "$CONFIG_DIR"/nvim
+  ln --symbolic --interactive "$DOTFILES_DIR"/neovim/init.lua "$CONFIG_DIR"/nvim
 }
 
 setup_taskwarrior() {
   sudo pacman --sync --needed task
 
   mkdir --parents "$CONFIG_DIR"/task
-  ln --symbolic --force "$DOTFILES_DIR"/taskwarrior/taskrc "$CONFIG_DIR"/task
+  ln --symbolic --interactive "$DOTFILES_DIR"/taskwarrior/taskrc "$CONFIG_DIR"/task
 }
 
 setup_alacritty() {
@@ -55,14 +55,14 @@ setup_alacritty() {
   sudo pacman --sync --needed ttf-jetbrains-mono
 
   mkdir --parents "$CONFIG_DIR"/alacritty
-  ln --symbolic --force "$DOTFILES_DIR"/alacritty/alacritty.toml "$CONFIG_DIR"/alacritty
+  ln --symbolic --interactive "$DOTFILES_DIR"/alacritty/alacritty.toml "$CONFIG_DIR"/alacritty
 }
 
 setup_qutebrowser() {
   sudo pacman --sync --needed qutebrowser
 
   mkdir --parents "$CONFIG_DIR"/qutebrowser
-  ln --symbolic --force "$DOTFILES_DIR"/qutebrowser/config.py "$CONFIG_DIR"/qutebrowser
+  ln --symbolic --interactive "$DOTFILES_DIR"/qutebrowser/config.py "$CONFIG_DIR"/qutebrowser
 }
 
 setup_awesomewm() {
@@ -74,17 +74,17 @@ setup_awesomewm() {
   yay --sync --needed terminus-font-ttf
 
   mkdir --parents "$CONFIG_DIR"/awesome
-  ln --symbolic --force "$DOTFILES_DIR"/awesomewm/{rc,theme}.lua "$CONFIG_DIR"/awesome
+  ln --symbolic --interactive "$DOTFILES_DIR"/awesomewm/{rc,theme}.lua "$CONFIG_DIR"/awesome
 
   # Symlink the chosen wallpaper to the path expected by configuration.
   local chosen=kinneret.jpg
-  ln --symbolic --force "$DOTFILES_DIR"/wallpapers/"$chosen" "$CONFIG_DIR"/awesome/wallpaper
+  ln --symbolic --interactive "$DOTFILES_DIR"/wallpapers/"$chosen" "$CONFIG_DIR"/awesome/wallpaper
 }
 
 setup_ly() {
   sudo pacman --sync --needed xorg-xauth ly
 
-  sudo ln --symbolic --force "$DOTFILES_DIR"/ly/config.ini /etc/ly/config.ini
+  sudo ln --symbolic --interactive "$DOTFILES_DIR"/ly/config.ini /etc/ly/config.ini
 
   # Swap the tty1 login prompt to Ly, as directed by the ArchWiki. Applies upon reboot.
   sudo systemctl enable ly@tty1.service
