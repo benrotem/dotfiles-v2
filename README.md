@@ -4,6 +4,8 @@ My dotfiles and configurations on [Arch Linux](https://archlinux.org/),
 in the form of a [symlink](https://wiki.debian.org/SymLink) farm.
 Evolves from the deprecated [version 1](https://github.com/benrotem/dotfiles-v1).
 
+![](./docs/desktop-rice.png)
+
 ## Setup
 
 On an Arch Linux installation with [git](https://git-scm.com/) installed,
