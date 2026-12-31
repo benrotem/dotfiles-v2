@@ -6,7 +6,7 @@
 set -o errexit
 
 DOTFILES_DIR="$(dirname "$(realpath "$0")")"
-CONFIG_DIR="$HOME/.config"
+CONFIG_DIR="$HOME"/.config
 
 # Builds yay from source in a temporary directory, to install AUR packages.
 setup_yay() {
@@ -75,6 +75,10 @@ setup_awesomewm() {
 
   mkdir --parents "$CONFIG_DIR"/awesome
   ln --symbolic --force "$DOTFILES_DIR"/awesomewm/{rc,theme}.lua "$CONFIG_DIR"/awesome
+
+  # Symlink the chosen wallpaper to the path expected by configuration.
+  local chosen=kinneret.jpg
+  ln --symbolic --force "$DOTFILES_DIR"/wallpapers/"$chosen" "$CONFIG_DIR"/awesome/wallpaper
 }
 
 setup_ly() {
