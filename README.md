@@ -24,10 +24,6 @@ To automate dotfiles setup procedure, execute the script:
 as a user with [sudo](https://wiki.debian.org/sudo) privileges, not root.
 For each software it will install dependencies,
 create symbolic links to the expected filepath and perform any extra setup.
-
-> [!WARNING]
-> Any existing config files will be overwritten, without backup.
-
 Once setup is complete, reboot.
 
 > [!NOTE]
