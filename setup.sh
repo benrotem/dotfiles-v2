@@ -21,7 +21,7 @@ setup_yay() {
 }
 
 setup_bash() {
-  ln --symbolic --interactive "$DOTFILES_DIR"/bashrc "$HOME"/.bashrc
+  ln --symbolic --interactive "$DOTFILES_DIR"/bash/bashrc "$HOME"/.bashrc
 }
 
 setup_xdg() {
